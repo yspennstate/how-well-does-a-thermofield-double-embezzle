@@ -1,0 +1,655 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,longtable,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How well does a thermofield double embezzle entanglement?},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\er}{\delta}
+\newcommand{\pe}{\eps}
+\newcommand{\ov}{\mathcal F}
+\newcommand{\df}[1]{\phantomsection\label{def:#1}}
+\emergencystretch=3em
+\raggedbottom
+
+\title[How well does a thermofield double embezzle?]{How well does a thermofield double embezzle entanglement?}
+\author[]{Yitzchak Shmalo}
+\thanks{Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}. Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81P40; Secondary 46L36, 82B10, 60F05, 81T40}
+\keywords{Embezzlement of entanglement, thermofield double, type III factors, capacity of entanglement, local limit theorem, quantum double model}
+
+\pagestyle{plain}
+\begin{document}
+
+\begin{abstract}
+A thermofield double is a two-sided pure state with a thermal marginal $\rho$. We study how accurately the two sides can borrow entanglement from it by local unitaries and give it back. By a theorem of Haagerup and St\o rmer, for one side's reduced state the smallest error is the $L^1$ distance between two averages of translates of the law of $-\log\rho$ plus an exponential variable. If the values of $-\log\rho$ are spaced by a fixed $L$ and their distribution, in units of $L$, is asymptotically unchanged by a shift of one step, the supremum over all targets of the upper limit of the error is $2\tanh(L/4)$, for one side and for the two-sided state alike. For $n$ independent copies whose level spacings satisfy a Diophantine condition, which needs at least three of them and holds for almost every choice of three, turning entanglement entropy $S_1$ into $S_2$ disturbs one side by $|S_1-S_2|\sqrt{2/(\pi C)}$ and the pure state by $|S_1-S_2|/\sqrt C$ to leading order, where $C$ is the heat capacity. For copies of two qubits whose two level spacings have a badly approximable ratio this law fails for suitable targets: an arithmetic term of the same order appears, which we compute. For translation invariant, finite range, commuting interactions of quantum spins on a lattice, with nontrivial dynamics, the thermal representation of a translation invariant state which is extremal among the KMS states has type $\mathrm{III}_\lambda$ or $\mathrm{III}_1$, fixed by the local energy differences. In the quantum double of a finite group these are read from the fusion of anyons.
+\end{abstract}
+
+\date{29 December 2026}
+\maketitle
+\thispagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The question}
+Alice and Bob share a large entangled state and want to use it to create a small entangled state without communicating, changing the large state as little as possible. Van Dam and Hayden~\cite{vDH03} showed that this \emph{embezzlement}\phantomsection\label{def:embez} can be done to any accuracy with a suitably chosen family of catalysts. Van Luijk, Stottmeister, Werner and Wilming~\cite{vLSWW24} related it to the classification of von Neumann algebras: every normal state on a factor is a good catalyst exactly when the factor has type $\mathrm{III}_1$, and in a factor of type $\mathrm{III}_\lambda$ with $0<\lambda<1$ the worst state has error $2(1-\sqrt\lambda)/(1+\sqrt\lambda)$. Their argument for quantum fields~\cite{vLSWW24b} uses that the local algebras there have type $\mathrm{III}_1$.
+
+The thermofield double is the most studied entangled state of many-body physics. In holography it describes two entangled black holes joined by a wormhole, as proposed by Maldacena~\cite{Mal03} and extended to other entangled pairs by Maldacena and Susskind~\cite{MS13}. Leutheusser and Liu argued that in the limit of large entropy its one-sided algebra becomes type $\mathrm{III}_1$~\cite{LL23}. Witten, and Chandrasekaran, Penington and Witten, showed that gravitational corrections turn it into a crossed product of type II~\cite{Wit22,CPW23}. We ask how good a catalyst it is at finite size and in lattice models.
+
+\subsection*{The identity}
+Let $\rho$ be a density matrix on $\C^d$\phantomsection\label{def:rho}, and let $\mu,\nu$ be density matrices on $\C^m$.\phantomsection\label{def:mu} Put
+\begin{equation}\label{eq:err}
+\er(\rho;\mu,\nu)=\min_{U}\bigl\|\rho\otimes\mu-U(\rho\otimes\nu)U^*\bigr\|_1 ,
+\end{equation}\phantomsection\label{def:err}
+the minimum over unitaries on $\C^d\otimes\C^m$. When $\rho$ is the marginal of a catalyst and $\mu,\nu$ are the marginals of the two target states, this is the one-sided form of the embezzlement error used in~\cite{vLSWW24}. The \emph{surprisal}\phantomsection\label{def:surp} $E_\rho$ of $\rho$ is the random variable which takes the value $-\log a$ with probability $a$ for each eigenvalue $a$, counted with multiplicity. Its mean is the entropy $S(\rho)$.\phantomsection\label{def:ent} Let $X$\phantomsection\label{def:X} be an exponential variable of mean one, independent of everything else, and let $g_\rho$\phantomsection\label{def:g} be the density of $E_\rho+X$. Let $\lambda_\mu$\phantomsection\label{def:lam} be the law of $E_\mu$. Then
+\begin{equation}\label{eq:identity}
+\er(\rho;\mu,\nu)=\bigl\|g_\rho*(\lambda_\mu-\lambda_\nu)\bigr\|_{L^1(\R)} .
+\end{equation}
+This is the finite dimensional case of the theorem of Haagerup and St\o rmer~\cite{HS90} on the flow of weights, in the form used in~\cite{vLSWW24}; written with random variables it turns questions about embezzlement into limit theorems.
+
+\subsection*{Results}
+For a unit vector $\Omega\in\C^d\otimes\C^d$ with marginal $\rho$\phantomsection\label{def:Om}, taking $\mu$ pure and $\nu$ maximally mixed of rank $m$ gives the error of borrowing $\log_2m$ ebits, $\er_m(\rho)=\|g_\rho-g_\rho(\cdot-\log m)\|_1$.\phantomsection\label{def:erm}
+
+\begin{thm}[evenly spaced surprisal]\label{thm:spaced}
+Suppose that $E_{\rho_n}\in c_n+L\Z$ with $L>0$\phantomsection\label{def:L}, and that the total variation distance between the laws of $K_n=(E_{\rho_n}-c_n)/L$\phantomsection\label{def:K} and of $K_n+1$ tends to zero. Then for all $\mu,\nu$
+\begin{gather}\label{eq:spaced}
+\lim_{n\to\infty}\er(\rho_n;\mu,\nu)=\bigl\|w_L*(\lambda_\mu-\lambda_\nu)\bigr\|_{L^1(\R/L\Z)},
+\\ w_L(u)=\frac{e^{-u}}{1-e^{-L}}\quad(0\le u<L),
+\nonumber\end{gather}\phantomsection\label{def:w}
+where the measures are taken modulo $L$. In particular $\lim\er_m(\rho_n)=F_L(\log m \bmod L)$ with
+\begin{equation}\label{eq:F}
+F_L(t)=\frac{2\,(1+e^{-L}-e^{t-L}-e^{-t})}{1-e^{-L}},\qquad 0\le t<L,
+\end{equation}\phantomsection\label{def:F}
+and the supremum of the limit over $m,\mu,\nu$ equals $2\tanh(L/4)$.
+\end{thm}
+
+\begin{thm}[heat capacity law]\label{thm:capacity}
+Let $\rho$ have positive eigenvalues $p_0,\dots,p_k$ (repetitions allowed)\phantomsection\label{def:pj}, let $a_1,\dots,a_r$\phantomsection\label{def:a} be the distinct nonzero numbers of the form $\log p_0-\log p_j$, and let $\sigma^2$\phantomsection\label{def:sig} be the variance of $E_\rho$. Suppose there are $c>0$ and $\gamma<1$\phantomsection\label{def:dio} with
+\begin{equation}\label{eq:dio}
+\max_{1\le j\le r}\operatorname{dist}(\xi a_j,2\pi\Z)\ge c\,|\xi|^{-\gamma}\qquad(|\xi|\ge1).
+\end{equation}
+Then for all $\mu,\nu$, as $n\to\infty$,
+\begin{equation}\label{eq:capacity}
+\er(\rho^{\otimes n};\mu,\nu)=\sqrt{\frac{2}{\pi n\sigma^2}}\;\bigl|S(\mu)-S(\nu)\bigr|+o(n^{-1/2}).
+\end{equation}
+\end{thm}
+
+Condition~\eqref{eq:dio} needs $r\ge3$, and for $r=3$ it holds for almost every $(a_1,a_2,a_3)$. If $\rho=e^{-\beta h}/\operatorname{tr}e^{-\beta h}$,\phantomsection\label{def:beta} then $n\sigma^2=\beta^2\operatorname{Var}(H)$ for the sum $H$ of $n$ copies of $h$, which is the heat capacity in units of Boltzmann's constant. In general $\operatorname{Var}E_\rho$ is the \emph{capacity of entanglement}~\cite{dBJK19}.\phantomsection\label{def:C} So~\eqref{eq:capacity} says that the price of one nat of entanglement, paid in disturbance of the catalyst, is $\sqrt{2/(\pi C)}$. Theorem~\ref{thm:pure} treats the two-sided error: for evenly spaced levels it gives the limit for borrowing and shows that the worst error does not change, and under~\eqref{eq:dio} the price of a nat becomes $1/\sqrt C$.
+
+For infinite systems we consider a finite range translation invariant interaction on $\Z^d$, with a full matrix algebra at each site, whose terms all commute. Let $D$\phantomsection\label{def:D} be the set of $\gamma\in\R$ for which there is a nonzero local operator $a$ with $\alpha_t(a)=e^{i\gamma t}a$, where $\alpha_t$ is the dynamics.\phantomsection\label{def:alt} We show (Theorem~\ref{thm:type}) that $D$ is a group and that, for every translation invariant KMS state at inverse temperature $\beta$ which is extremal among all KMS states, the factor generated by the thermal representation has Connes invariant $S=\{0\}\cup e^{\beta\overline D}$ when $D\ne\{0\}$. So it has type $\mathrm{III}_1$ if $D$ is dense and type $\mathrm{III}_{e^{-\beta g}}$ if $D=g\Z$. With~\cite{vLSWW24} this gives the largest embezzlement error over the normal states of that factor, $2\tanh(\beta g/4)$, the same number as in Theorem~\ref{thm:spaced}. For Kitaev's quantum double of a finite group $G$, $D$ is generated by the energies of the sets of pure fluxes, and of the sets of pure charges, that can be created together from the vacuum (Theorem~\ref{thm:qd}). With equal couplings $J>0$ the type is $\mathrm{III}_{e^{-\beta J}}$ unless $G=\Z/2$, where it is $\mathrm{III}_{e^{-2\beta J}}$: the toric code remembers that its excitations come in pairs.
+
+\subsection*{Related work}
+Zhang, Liu and Chen~\cite{ZLC26} showed that fluctuations of a conserved charge widen the Schmidt spectrum, so that a chain of length $L$ can lend of order $\sqrt L$ ebits at fixed error. They treat typical states of fixed charge away from half filling and charge conserving random circuits, for conversions with classical communication measured by fidelity. For the typical states they also find the constant: if $s$ is the width of the spectrum and $\log m/s$ is held fixed, the largest fidelity for borrowing $\log m$ nats tends to $e^{-(\log m/s)^2/8}$. Theorem~\ref{thm:pure}(b) has the same Gaussian constant for fixed targets and local unitaries without communication, and~\eqref{eq:capacity} is its one-sided counterpart; both show the role of the two targets. For conversions with classical communication, Sierant~\cite{Sie26} showed that enough copies of any pure state with unequal nonzero Schmidt coefficients embezzle every target: the largest weight in a window of ranks $[\ell,2\ell]$, which governs this, is of order exactly $n^{-1/2}$ for $n$ copies; this is a different quantity from the error~\eqref{eq:err}. Aditya, Sierant and Turkeshi~\cite{AST26} relate the question to the capacity of entanglement. Theorem~\ref{thm:capacity} is for local unitaries without communication and gives the constant. For maximally entangled targets, the best fidelity over all catalysts of a given Schmidt rank is computed in~\cite{Shm26}, with a capacity bound for one pure target; here the catalyst is a given thermal state and both targets are arbitrary. Boes, Ng and Wilming~\cite{BNW22} use the variance of surprisal to give necessary and sufficient conditions for approximate single-shot state transitions. Types of equilibrium states go back to Araki and Woods~\cite{AW68} and Hugenholtz~\cite{Hug67}; in ground states of abelian quantum doubles the cone algebras are of type $\mathrm{II}_\infty$~\cite{Oga22}.
+
+Section~\ref{sec:identity} proves~\eqref{eq:identity}, Sections~\ref{sec:spaced} and~\ref{sec:capacity} prove the two limit theorems, Section~\ref{sec:pure} treats the two-sided error, Section~\ref{sec:two} two spacings, Section~\ref{sec:type} treats lattice systems and Section~\ref{sec:qd} the quantum double. Section~\ref{sec:numerics} gives computations, Section~\ref{sec:exp} a proposed experiment, and Section~\ref{sec:open} open problems. The symbols are listed in the \hyperref[sec:notation]{table of notation} at the end.
+
+\section{The identity}\label{sec:identity}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/schematic}
+\caption{The task. Two sides share the thermofield double and a product state, apply local unitaries, and end near the thermofield double and an entangled pair.}\label{fig:schematic}\end{figure}
+
+\leavevmode\phantomsection\label{def:adown}For a density matrix $\rho$ write $a^{\downarrow}_1\ge a^{\downarrow}_2\ge\cdots$ for its eigenvalues and $N_\rho(t)=\#\{i:a_i>t\}$.\phantomsection\label{def:N}
+
+\begin{proof}[Proof of~\eqref{eq:identity}]
+By Mirsky's inequality~\cite{Mir60} the minimum of $\|\alpha-U\beta U^*\|_1$ over unitaries is $\sum_i|a^{\downarrow}_i-b^{\downarrow}_i|$, where $a$ and $b$ are the eigenvalues of $\alpha$ and $\beta$. Since both lists decrease, for every $t>0$ the differences $1_{a^{\downarrow}_i>t}-1_{b^{\downarrow}_i>t}$ all have the same sign, so
+\begin{equation}\label{eq:layer}
+\sum_i|a^{\downarrow}_i-b^{\downarrow}_i|=\int_0^\infty|N_\alpha(t)-N_\beta(t)|\,dt
+=\int_{\R}\bigl|e^{-s}N_\alpha(e^{-s})-e^{-s}N_\beta(e^{-s})\bigr|\,ds .
+\end{equation}
+Now $e^{-s}N_\alpha(e^{-s})=\sum_i a_i\,e^{-(s+\log a_i)}1_{s>-\log a_i}$, and this is the density of $E_\alpha+X$ at $s$. Finally $E_{\rho\otimes\mu}$ has the law of $E_\rho+E_\mu$ with independent terms.
+\end{proof}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/staircase}
+\caption{Left: sorted spectra of $\rho\otimes\mu$ and $\rho\otimes\nu$. Right: the densities of $E_\rho+E_\mu+X$ and $E_\rho+E_\nu+X$. The two shaded areas are equal by~\eqref{eq:layer}.}\label{fig:staircase}\end{figure}
+
+\begin{rem}[typical states]
+Small error needs a spectrum spread over many scales. Let $\rho$ be the marginal of a random pure state on two halves of dimension $d$. The numbers $d$ times the eigenvalues of $\rho$ follow the Marchenko--Pastur law on $[0,4]$ and the largest tends to $4$, so~\eqref{eq:layer} gives
+\[
+\lim_{d\to\infty}\er_m(\rho)=\int_0^4\bigl|F(t)-mF(mt)\bigr|\,dt,
+\]
+where $F(t)$ is the weight of that law above $t$. For one ebit this is about $0.556$, while the error in~\eqref{eq:capacity} tends to zero. This agrees with~\cite{KOPAI26}, where embezzling spectra appear at intermediate times of a chaotic circuit and are lost when the state thermalises.
+\end{rem}
+
+\section{Evenly spaced surprisal}\label{sec:spaced}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spaced}]
+Let $q_k=\Pb(K_n=k)$\phantomsection\label{def:qk} and $\tau_n=\sum_k|q_k-q_{k-1}|$, which tends to zero. Write $s=c_n+Lj+u$ with $j\in\Z$ and $u\in[0,L)$. Then
+\[
+g_{\rho_n}(s)=\sum_{k\le j}q_k\,e^{-(u+L(j-k))}=e^{-u}\sum_{i\ge0}e^{-Li}q_{j-i}.
+\]
+Put $h_n(s)=q_j\,w_L(u)$. Since $\sum_j|q_{j-i}-q_j|\le i\,\tau_n$, we get $\|g_{\rho_n}-h_n\|_1\le\tau_n\sum_{i\ge0}ie^{-Li}(1-e^{-L})\to0$. Next let $\tau=Ll+v$ with $v\in[0,L)$. Then $h_n(s-\tau)=q_{j-l-\eta}\,w_L(u-v \bmod L)$, where $\eta=1_{u<v}$, and replacing $q_{j-l-\eta}$ by $q_j$ costs at most $(|l|+1)\tau_n$ in $L^1$. Since $\lambda_\mu-\lambda_\nu$ is a finite signed measure,
+\[
+\bigl\|g_{\rho_n}*(\lambda_\mu-\lambda_\nu)\bigr\|_1=\sum_jq_j\int_0^L\bigl|w_L*(\lambda_\mu-\lambda_\nu)(u)\bigr|\,du+o(1),
+\]
+with the convolution on the circle, and $\sum_jq_j=1$. This is~\eqref{eq:spaced}.
+
+For~\eqref{eq:F} we need the $L^1$ distance between $w_L$ and its rotation by $t\in[0,L)$. On $[t,L)$ the difference is $(e^t-1)e^{-u}/(1-e^{-L})$, and on $[0,t)$ it is $(1-e^{t-L})e^{-u}/(1-e^{-L})$ in absolute value. Integrating and adding gives $F_L(t)$, which is largest at $t=L/2$ with $F_L(L/2)=2\tanh(L/4)$. The measures $w_L*\lambda_\mu$ and $w_L*\lambda_\nu$ are averages of rotations of $w_L$, so their distance is at most $\max_tF_L(t)$. The numbers $\log m$ are dense modulo $L$, because $\log2/L$ and $\log3/L$ are not both rational, so the bound is approached.
+\end{proof}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/sawtooth}
+\caption{The density $g_{\rho_n}$ for $n$ qubit pairs with equal angles: a smooth envelope times the periodic sawtooth $w_L$.}\label{fig:sawtooth}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/plateau}
+\caption{$\er_m(\rho_n)$ against $n$ for $m=2,3,5$. The dashed lines are $F_L(\log m\bmod L)$.}\label{fig:plateau}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/Fcurve}
+\caption{The curve $F_L$ with the finite size errors for $m=2,\dots,40$.}\label{fig:Fcurve}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/tanh}
+\caption{The worst error $2\tanh(L/4)$ as a function of $L=\beta\Delta$, where $\Delta$ is the level spacing. The points are the largest computed error over $m<40$ with capacity at least $30$. For $L$ below $1$ the finite size term, of order $(\log m)/\sqrt C$, is still larger than the limit at sizes that can be computed, and no points are shown there.}\label{fig:tanh}\end{figure}
+
+\section{The heat capacity law}\label{sec:capacity}
+
+It is convenient to separate the analytic input. Let $\mathfrak n_{m,s^2}$ be the normal density.\phantomsection\label{def:nn}
+
+\begin{prop}\label{prop:smooth}
+\leavevmode\phantomsection\label{def:gnprop}Let $g_n$ be the densities of $E_{\rho_n}+X$, and let $s_n\to\infty$. Suppose there are\phantomsection\label{def:hn} $h_n\in W^{2,1}(\R)$\phantomsection\label{def:sob} and numbers $m_n$ with $\|g_n-h_n\|_1=o(1/s_n)$, $\|h_n'-\mathfrak n'_{m_n,s_n^2}\|_1=o(1/s_n)$ and $\|h_n''\|_1=o(1/s_n)$. Then
+\[
+\er(\rho_n;\mu,\nu)=\sqrt{\frac{2}{\pi s_n^2}}\,|S(\mu)-S(\nu)|+o(1/s_n).
+\]
+\end{prop}
+
+\begin{proof}
+Let $\Delta=\lambda_\mu-\lambda_\nu$,\phantomsection\label{def:Del} a finitely supported signed measure of total mass zero with $\int\tau\,d\Delta(\tau)=S(\mu)-S(\nu)$. By~\eqref{eq:identity}, $\er=\|h_n*\Delta\|_1+O(\|g_n-h_n\|_1)$. By Taylor's formula $h_n(\cdot-\tau)=h_n-\tau h_n'+R_\tau$ with $\|R_\tau\|_1\le\tau^2\|h_n''\|_1/2$. Integrating against $\Delta$ gives $h_n*\Delta=-(S(\mu)-S(\nu))\,h_n'+o(1/s_n)$ in $L^1$, and $\|\mathfrak n'_{m,s^2}\|_1=2\max\mathfrak n_{m,s^2}=\sqrt{2/(\pi s^2)}$.
+\end{proof}
+
+We verify the hypotheses for $\rho_n=\rho^{\otimes n}$ under~\eqref{eq:dio}, with $s_n^2=n\sigma^2$. Let $\phi(\xi)=\E e^{i\xi E_\rho}$\phantomsection\label{def:phi} and $b(\xi)=\max_j\operatorname{dist}(\xi a_j,2\pi\Z)$.\phantomsection\label{def:b}
+
+\begin{lem}\label{lem:phi}
+There is $\kappa>0$\phantomsection\label{def:kap} with $|\phi(\xi)|\le1-\kappa\,b(\xi)^2$ for all $\xi$, and under~\eqref{eq:dio}
+\[
+I(n)=\int_{|\xi|\ge1}e^{-2\kappa n\,b(\xi)^2}\,\frac{d\xi}{\xi^2}=O\bigl(n^{-1/2-1/\gamma}\bigr).
+\]
+\end{lem}
+
+\begin{proof}
+Up to a factor of modulus one, $\phi(\xi)=\sum_jp_je^{i\theta_j}$ with $\theta_0=0$ and $\theta_j\in\{0,\xi a_1,\dots,\xi a_r\}$ modulo $2\pi$. For $|\theta|\le\pi$ we have $|p_0+p_je^{i\theta}|^2=(p_0+p_j)^2-2p_0p_j(1-\cos\theta)$, which gives the first claim. \phantomsection\label{def:Bdelta}For the second let $B_\delta=\{\xi\ge1:b(\xi)\le\delta\}$ with $\delta$ small. By~\eqref{eq:dio} every point of $B_\delta$ is at least $(c/\delta)^{1/\gamma}$. If $\xi,\xi'\in B_\delta$, then $b(\xi-\xi')\le2\delta$. A number $\eta$ with $b(\eta)\le2\delta$ either satisfies $|\eta|\ge(c/(2\delta))^{1/\gamma}$ or $|\eta|\le C\delta$, since $b(\eta)=|\eta|\max|a_j|$ near the origin and $b$ is bounded below on the rest of $[-1,1]$ away from the origin: a zero $\xi_0\ne0$ of $b$ would give zeros at all multiples of $\xi_0$, against~\eqref{eq:dio}. So $B_\delta$ is covered by intervals of length $O(\delta)$ whose $k$th member starts beyond $c'k\,\delta^{-1/\gamma}$. Hence $\int_{B_\delta}\xi^{-2}d\xi\le C'\delta^{1+2/\gamma}$. Now cut $\{\xi\ge1\}$ into the sets where $b\le n^{-1/2}$ and where $2^{i-1}n^{-1/2}<b\le 2^in^{-1/2}$. The $i$th set contributes at most $C'e^{-2\kappa4^{i-1}}(2^in^{-1/2})^{1+2/\gamma}$ while $2^in^{-1/2}$ is small, and the remaining $\xi$ contribute $e^{-cn}$. Summing over $i$, and using the symmetry $\xi\to-\xi$, proves the bound.
+\end{proof}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/badset}
+\caption{$|\phi(\xi)|^{2n}$ for three incommensurate spacings (top) and for two (bottom). The peaks away from zero are the arithmetic obstruction.}\label{fig:badset}\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:capacity}]
+Fix a Schwartz function $\chi$\phantomsection\label{def:chi} whose Fourier transform is smooth, equal to $1$ on $[-1,1]$ and supported in $[-2,2]$. Let $w=n^{1/4}$, $\chi_w(s)=w^{-1}\chi(s/w)$ and $h_n=g_n*\chi_w$. The transform of $g_n$ is $\phi(\xi)^n/(1-i\xi)$, so the transform of $F=g_n-h_n$ vanishes for $|\xi|<1/w$. For $1/w\le|\xi|\le1$ we have $|\phi(\xi)|^{2n}\le e^{-cn/w^2}$, and Lemma~\ref{lem:phi} bounds the rest. By Plancherel, $\|F\|_2^2=O(n^{-1/2-1/\gamma})$. Let $m_n=nS(\rho)+1$ and $J=[m_n-\sqrt n\log n,\;m_n+\sqrt n\log n]$. By Hoeffding's inequality and the decay of $\chi$, the integral of $|F|$ outside $J$ is smaller than any power of $n$. On $J$,
+\[
+\int_J|F|\le|J|^{1/2}\|F\|_2=O\bigl(n^{-1/(2\gamma)}\sqrt{\log n}\bigr)=o(n^{-1/2}).
+\]
+It remains to treat $h_n$, whose transform $\hat h_n(\xi)=\phi(\xi)^n\hat\chi(w\xi)/(1-i\xi)$ is supported in $|\xi|\le2n^{-1/4}$. For $|\xi|\le n^{-2/5}$,
+\[
+e^{-im_n\xi}\hat h_n(\xi)=e^{-n\sigma^2\xi^2/2}\bigl(1+O(n|\xi|^3+\xi^2)\bigr),
+\]
+with the corresponding bound for the derivative. Beyond $n^{-2/5}$ both $\hat h_n$ and the normal characteristic function, with their derivatives, are smaller than $e^{-cn^{1/5}}$, the first up to the end of its support and the second with a Gaussian tail after it. Apply $\|f\|_1^2\le C\|\hat f\|_2\,\|(e^{-im_n\xi}\hat f)'\|_2$ to $f=h_n'-\mathfrak n'_{m_n,n\sigma^2}$ and to $f=h_n''$. Both norms are $O(1/n)$, and Proposition~\ref{prop:smooth} applies.
+\end{proof}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/smoothg}
+\caption{$g_n$ for three incommensurate spacings: the sawtooth of Figure~\ref{fig:sawtooth} is gone and the normal curve remains.}\label{fig:smoothg}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/ratio}
+\caption{The error divided by $|S(\mu)-S(\nu)|\sqrt{2/(\pi C)}$ for three incommensurate spacings and for two.}\label{fig:ratio}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/loglog}
+\caption{Error against capacity on logarithmic axes. Incommensurate spacings follow $C^{-1/2}$, evenly spaced ones stay on their plateau.}\label{fig:loglog}\end{figure}
+
+\begin{rem}
+With two spacings the arithmetic term is of the same order as the main term. It is computed in Section~\ref{sec:two}, where it is shown that~\eqref{eq:capacity} then fails.
+\end{rem}
+
+\begin{rem}[black holes]
+For a holographic theory above the Hawking--Page temperature the thermofield double describes a two-sided black hole, $C$ is of the order of the entropy, and the spectrum is dense. If the hypotheses of Proposition~\ref{prop:smooth} hold there with $s_n^2=C$, borrowing $\log m$ nats disturbs one side of the pair by about $\log m\sqrt{2/(\pi C)}$, which is of the order of the square root of Newton's constant, the inverse of the size $\beta\,\Delta E=\sqrt C$ of the energy fluctuations which are rescaled in the crossed product construction~\cite{CPW23}. For the pure state we expect $\log m/\sqrt C$, which we have proved only for independent copies. We have not proved the hypotheses for any holographic model.
+\end{rem}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/blackhole}
+\caption{The predicted error for one ebit against the capacity, for capacities up to $10^{6}$.}\label{fig:blackhole}\end{figure}
+
+\section{The two-sided error}\label{sec:pure}
+
+The quantity~\eqref{eq:err} compares the states of one side. The task of Figure~\ref{fig:schematic} asks for more: the pure state shared by the two sides must be nearly restored. Let $\Omega$, $\Phi_\mu$ and $\Phi_\nu$ be unit vectors\phantomsection\label{def:Phi} shared by the two sides with marginals $\rho$, $\mu$ and $\nu$, and put
+\[
+\pe(\rho;\mu,\nu)=\min_{U,V}\bigl\|P_\mu-(U\otimes V)\,P_\nu\,(U\otimes V)^*\bigr\|_1 ,
+\]\phantomsection\label{def:pe}
+where $P_\mu$ and $P_\nu$ are the projections onto $\Omega\otimes\Phi_\mu$ and $\Omega\otimes\Phi_\nu$, and $U$, $V$ are unitaries held by one side each. Let $a_1\ge a_2\ge\cdots$ and $b_1\ge b_2\ge\cdots$ be the eigenvalues of $\rho\otimes\mu$ and $\rho\otimes\nu$.\phantomsection\label{def:ai} By von Neumann's trace inequality the largest overlap of the two vectors is $\ov=\sum_i\sqrt{a_ib_i}$\phantomsection\label{def:ov}, so $\pe=2\sqrt{1-\ov^2}$. Since the partial trace contracts distances and $\ov\ge\sum_i\min(a_i,b_i)=1-\er/2$,
+\begin{equation}\label{eq:sandwich}
+\er\le\pe\le2\sqrt{\er-\er^2/4}.
+\end{equation}
+Both limit theorems have a two-sided form.
+
+\begin{thm}\label{thm:pure}
+(a) Under the hypotheses of Theorem~\ref{thm:spaced}, the largest overlap $\ov$ for borrowing $\log_2m$ ebits satisfies
+\[
+\lim_{n\to\infty}\ov=\frac{\cosh\bigl((L-2t)/4\bigr)}{\cosh(L/4)},\qquad t=\log m \bmod L,
+\]
+and the supremum of $\limsup\pe(\rho_n;\mu,\nu)$ over all $m,\mu,\nu$ equals $2\tanh(L/4)$.
+
+(b) Under the hypotheses of Theorem~\ref{thm:capacity},
+\[
+\pe(\rho^{\otimes n};\mu,\nu)=\frac{|S(\mu)-S(\nu)|}{\sqrt{n\sigma^2}}+o(n^{-1/2}).
+\]
+\end{thm}
+
+So the worst error for evenly spaced levels is the same whether one looks at one side or at both, while in the heat capacity law the two-sided error is larger by the factor $\sqrt{\pi/2}$.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/twosided}
+\caption{Left: spacing $L=2$, the two-sided error (upper curve) and the one-sided error (lower curve) against $t=\log m$ modulo $L$, with finite size values. Both reach $2\tanh(L/4)$ at $t=L/2$. Right: three incommensurate spacings, each error divided by its own leading term.}\label{fig:twosided}\end{figure}
+
+\subsection*{Evenly spaced levels}
+
+We need one inequality for the counting functions of the limit. Put $f_\mu(v)=e^{v}(w_L*\lambda_\mu)(v)$.\phantomsection\label{def:fmu} This is a nondecreasing step function with $f_\mu(v+L)=e^Lf_\mu(v)$, and $s_\mu(x)=\inf\{v:f_\mu(v)\ge x\}$ is its inverse.
+
+\begin{lem}\label{lem:window}
+For all $\mu,\nu$ there is $\kappa\in\R$ such that $s_\nu(x)-s_\mu(x)\in[\kappa,\kappa+L]$ for every $x>0$.
+\end{lem}
+
+\begin{proof}
+Let $\ell_\mu=\log(w_L*\lambda_\mu)$,\phantomsection\label{def:ell} which has period $L$. Every rotation of $w_L$ satisfies $w(v+y)\ge e^{-y}w(v)$ for $y\ge0$, so the same holds for the average. Applying this once forward and once around the period shows that $\ell_\mu(v_1)-\ell_\mu(v_2)\in[-y,L-y]$, where $y=(v_1-v_2)\bmod L$. The same holds for $v\mapsto\ell_\nu(v+k)$ with the same $y$. So $Q_k(v)=\ell_\mu(v)-\ell_\nu(v+k)=\log f_\mu(v)-\log f_\nu(v+k)+k$ varies with $v$ by at most $L$. Let $\kappa$ be the supremum of those $k$ for which $f_\nu(v+k)\le f_\mu(v)$ for all $v$. For $k<\kappa$ this inequality holds. For $k>\kappa$ it fails somewhere, so $Q_k-k<0$ somewhere and therefore $Q_k-k<L$ everywhere, which says $f_\mu(v)\le f_\nu(v+k+L)$. Passing to the inverse functions and letting $k\to\kappa$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pure}(a)]
+Keep the notation of the proof of Theorem~\ref{thm:spaced}. Fix $\eta>0$ and $R$, and call $j$ \emph{good} if $q_j>0$ and $\sum_{i\ge0}e^{-Li}|q_{j+r-i}-q_j|\le\eta q_j$ for all integers $|r|\le R$. The expectation under $q$ of the left side divided by $q_j$ is at most $C_R\tau_n$, so the good $j$ carry probability tending to one. For good $j$ and for $|v|\le RL/2$ not a jump of $f_\mu$, with $R$ large compared with the logarithms of the nonzero eigenvalues of $\mu$ and $\nu$, the number of eigenvalues of $\rho_n\otimes\mu$ above $e^{-(c_n+Lj+v)}$ is $W_jf_\mu(v)(1+O(\eta))$, where $W_j=e^{c_n+Lj}q_j$, and the same holds for $\nu$, away from the jumps of $f_\nu$, with the same $W_j$. Here $W_j$ is the number of eigenvalues of $\rho_n$ equal to $e^{-(c_n+Lj)}$, and it is large: take $\eta<\frac12$ and the largest integer $i$ with $e^{Li}\le1/(2\eta)$. Goodness gives $q_j/2\le q_{j-i}\le3q_j/2$, so the integer $W_{j-i}$ is at least one and $W_j=e^{Li}W_{j-i}\,q_j/q_{j-i}\ge\frac23e^{Li}>e^{-L}/(3\eta)$. Fix any $C_0>0$ and take $R$ large also compared with $|\log C_0|$. One period $W_jC_0<i\le W_jC_0e^L$ of ranks carries the weight $q_j(1+O(\eta))$, both for $a$ and for $b$. These rank periods are essentially disjoint: for good $j'>j$ the definition gives $q_j\le q_{j'}(1+\eta e^{L(j'-j)})$. Discard also the ranks in these periods for which $x=i/W_j$ is within a factor $1\pm C_1\eta$, with $C_1$ a large constant, of a value of the step function $f_\mu$ or $f_\nu$. A period meets boundedly many such values, and $a_i$ and $b_i$ are $O(q_j/W_j)$ on it, so the ranks discarded from one period have weight $O((\eta+1/W_j)\,q_j)=O(\eta q_j)$ under $a$ and under $b$. On the remaining ranks the two counting formulas give $-\log a_i=c_n+Lj+s_\mu(x)$ and $-\log b_i=c_n+Lj+s_\nu(x)$. So apart from a set of ranks whose weight under $a$ and under $b$ is $O(\eta)+o(1)$, we have
+\[
+\frac{b_i}{a_i}=e^{s_\mu(x)-s_\nu(x)}\,\bigl(1+O(\eta)\bigr),\qquad x=i/W_j .
+\]
+By the Cauchy--Schwarz inequality the exceptional ranks contribute $o(1)+O(\eta)$ to $\ov$, so $\ov$ is, up to these errors, the average of $\sqrt{b_i/a_i}$ with weights $a_i$, and the average of $b_i/a_i$ is $1$.
+
+By Lemma~\ref{lem:window}, $r=b_i/a_i$ lies in an interval $[m_0,m_0e^L]$. On it $\sqrt r\ge(r+\sqrt{m_0m_1})/(\sqrt{m_0}+\sqrt{m_1})$ with $m_1=m_0e^L$, since the right side is the chord. Averaging,
+\[
+\ov\ge\frac{1+\sqrt{m_0m_1}}{\sqrt{m_0}+\sqrt{m_1}}-o(1)-O(\eta)\ge\frac{1}{\cosh(L/4)}-o(1)-O(\eta),
+\]
+the minimum over $m_0$ being at $m_0=e^{-L/2}$. Hence $\limsup\pe\le2\tanh(L/4)$.
+
+For $\mu$ pure and $\nu$ maximally mixed of rank $m=e^{Lk+t}$, $0\le t<L$, the ratio takes two values: $e^{-t}$ on a set of weight $p=(1-e^{t-L})/(1-e^{-L})$ and $e^{L-t}$ on the rest. Then
+\[
+\ov\to p\,e^{-t/2}+(1-p)\,e^{(L-t)/2}=\frac{e^{-t/2}+e^{(t-L)/2}}{1+e^{-L/2}}=\frac{\cosh\bigl((L-2t)/4\bigr)}{\cosh(L/4)} .
+\]
+At $t=L/2$ this is $1/\cosh(L/4)$, and $\log m$ is dense modulo $L$.
+\end{proof}
+
+\subsection*{The heat capacity law}
+
+Here $L^1$ control of $g_n$ is not enough, because the ratio $b_i/a_i$ is needed rank by rank. Let $\mathfrak n=\mathfrak n_{nS(\rho),\,n\sigma^2}$ and $z=(s-nS(\rho))/(\sigma\sqrt n)$\phantomsection\label{def:z}.
+
+\begin{lem}\label{lem:point}
+Under~\eqref{eq:dio}, for every $B>0$, uniformly in $|z|\le B\sqrt{\log n}$,
+\[
+g_n(s)=\mathfrak n(s)\Bigl(1+\frac{p(z)}{\sqrt n}+o(n^{-1/2})\Bigr),\qquad p(z)=\frac{z}{\sigma}+\frac{\kappa_3}{6\sigma^3}(z^3-3z),
+\]
+where $\kappa_3$\phantomsection\label{def:kt} is the third cumulant of $E_\rho$.
+\end{lem}
+
+\begin{proof}
+Choose $\delta>0$ with $\gamma(1+4\delta)<1$, put $h=n^{-1/2-\delta}$, and take a smooth $\psi\ge0$ with support in $[0,1]$ and integral one. Since $g_n$ is the density of $E_{\rho^{\otimes n}}+X$, $g_n(s+y)\ge e^{-y}g_n(s)$ for $y\ge0$. Hence
+\[
+e^{-h}A_-(s)\le g_n(s)\le e^{h}A_+(s),\qquad A_\pm(s)=\int_0^1\psi(y)\,g_n(s\pm hy)\,dy ,
+\]
+and $e^{\pm h}=1+o(n^{-1/2})$. So it is enough to expand $A_\pm$. Its Fourier transform is $\phi(\xi)^n\hat\psi(\mp h\xi)/(1-i\xi)$. For $|\xi|\le n^{-2/5}$ the usual Edgeworth expansion applies, and for every $J$ it gives
+\[
+A_\pm(s)=\mathfrak n(s)\Bigl(1+\sum_{j=1}^{J}p^\pm_j(z)\,n^{-j/2}\Bigr)+O\bigl(n^{-(J+2)/2}\bigr)
+\]
+with polynomials $p_j^\pm$ with bounded coefficients and $p_1^\pm(z)=p(z)+O(h(1+|z|))$. The other frequencies are negligible. For $n^{-2/5}\le|\xi|\le1$ we have $|\phi(\xi)|^n\le e^{-cn^{1/5}}$. For $1\le|\xi|\le n^{\delta}/h$, Lemma~\ref{lem:phi} and~\eqref{eq:dio} give $|\phi(\xi)|^n\le\exp(-c\,n^{1-\gamma(1+4\delta)})$. For $|\xi|\ge n^{\delta}/h$ the factor $\hat\psi(\mp h\xi)$ makes the integral smaller than any power of $n$. Finally take $J>B^2+1$: then the error term is $o(n^{-1/2})\,\mathfrak n(s)$ on the range of $z$ in the statement, and the terms with $j\ge2$ are $o(n^{-1/2})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pure}(b)]
+Let $f_\mu(s)=e^{s}\sum_j\mu_jg_n(s+\log\mu_j)$ be the number of eigenvalues of $\rho^{\otimes n}\otimes\mu$ above $e^{-s}$. Since $\mathfrak n(s+\log\mu_j)=\mathfrak n(s)\bigl(1-z\log\mu_j/(\sigma\sqrt n)+O((1+z^2)/n)\bigr)$, Lemma~\ref{lem:point} gives
+\begin{equation}\label{eq:fmu}
+\log f_\mu(s)=s+\log\mathfrak n(s)+\frac{p(z)+zS(\mu)/\sigma}{\sqrt n}+o(n^{-1/2})
+\end{equation}
+uniformly for $|z|\le B\sqrt{\log n}$, and likewise for $\nu$. \phantomsection\label{def:sizi}Let $s_i=-\log a_i$ and $t_i=-\log b_i$, let $z_i$ be the value of $z$ at $s_i$, and let $\mathcal I$ be the set of ranks\phantomsection\label{def:cI} with $|z_i|\le T=B\sqrt{\log n}$. For $i\in\mathcal I$ we have $|t_i-s_i|\le1$, because $f_\nu(s_i-1)<i<f_\nu(s_i+1)$ by the same formula with a slightly larger $B$. Since the jumps of~\eqref{eq:fmu} are within the error term, \eqref{eq:fmu} holds with $\log i$ on the left at $s=s_i$ for $\mu$ and at $s=t_i$ for $\nu$. The function $s+\log\mathfrak n(s)$ has derivative $1-z/(\sigma\sqrt n)$. Subtracting the two equations,
+\[
+t_i-s_i=\frac{S(\mu)-S(\nu)}{\sigma\sqrt n}\,z_i+o(n^{-1/2})
+\]
+uniformly on $\mathcal I$. Put $\zeta=(S(\mu)-S(\nu))/(\sigma\sqrt n)$.\phantomsection\label{def:zeta} Then $(\sqrt{a_i}-\sqrt{b_i})^2=a_i\bigl(\zeta z_i/2+o(n^{-1/2})\bigr)^2$ on $\mathcal I$. Under the weights $a_i$ the number $z_i$ is the normalised surprisal of $\rho^{\otimes n}\otimes\mu$, so $\sum_{\mathcal I}a_iz_i^2\to1$. Outside $\mathcal I$ the weights are small: by Hoeffding's inequality $\sum_{i\notin\mathcal I}a_i\le n^{-2}$ for $B$ large, and the same holds for $b_i$ up to a constant: ranks before $\mathcal I$ have $t_i$ at most its first value on $\mathcal I$, ranks after it have $t_i$ at least its last value there, also where $a_i=0<b_i$, and Hoeffding's inequality applies to $\rho^{\otimes n}\otimes\nu$. Therefore
+\[
+1-\ov=\frac12\sum_i(\sqrt{a_i}-\sqrt{b_i})^2=\frac{\zeta^2}{8}+o(1/n),
+\]
+and $\pe=2\sqrt{1-\ov^2}=|\zeta|+o(n^{-1/2})$.
+\end{proof}
+
+The same ranks give a second proof of Theorem~\ref{thm:capacity}: the one-sided error is
+$\sum_i|a_i-b_i|=|\zeta|\sum_ia_i|z_i|+o(n^{-1/2})$, and $\sum_ia_i|z_i|\to\sqrt{2/\pi}$.
+
+The law in Theorem~\ref{thm:pure}(b) is also a lower bound for every state of large capacity, whatever the arithmetic of its spectrum. When one of the two targets is pure, the corresponding bound for the fidelity is proved in~\cite{Shm26}.
+
+\begin{prop}\label{prop:floor}
+\phantomsection\label{def:rhon}Let $\rho_n$ be states whose capacity of entanglement $C_n=\operatorname{Var}_{\rho_n}(-\log\rho_n)$ tends to infinity. Then for all $\mu,\nu$,
+\[
+\pe(\rho_n;\mu,\nu)\ge\frac{|S(\mu)-S(\nu)|}{\sqrt{C_n}}\,\bigl(1+o(1)\bigr).
+\]
+\end{prop}
+
+\begin{proof}
+Let $a$ and $b$ be the decreasing eigenvalues of $\rho_n\otimes\mu$ and $\rho_n\otimes\nu$, and let $r=(a+b)/2$, $f=-\log r$ and $h^2=\sum(\sqrt a-\sqrt b)^2=2(1-\ov)$. Write $H$ for the Shannon entropy, $D$ for the relative entropy and $c=(H(a)+H(b))/2$. Since $H(b)=\sum bf-D(b\|r)$, and the same for $a$, and $H(b)-H(a)=S(\nu)-S(\mu)$,
+\[
+S(\nu)-S(\mu)=\sum(b-a)(f-c)-D(b\|r)+D(a\|r).
+\]
+By the Cauchy--Schwarz inequality the sum is at most $h\bigl(\sum(\sqrt a+\sqrt b)^2(f-c)^2\bigr)^{1/2}\le2h\bigl(\sum r(f-c)^2\bigr)^{1/2}$. Both relative entropies lie between $0$ and $\sum(a-r)^2/r\le h^2$. Now $\sum r(f-c)^2$ is the average of $\E_a(f-c)^2$ and $\E_b(f-c)^2$. Write $f=-\log a-\log(r/a)$. Then $\E_a\log^2(r/a)$ is bounded by an absolute constant, because $\log^2\bigl((1+x)/2\bigr)\le\log^22+x$ for $x\ge0$, and $\E_a(-\log a-c)^2=C_n+\operatorname{Var}_\mu(-\log\mu)+(S(\mu)-S(\nu))^2/4$. The same holds for $b$. Hence $|S(\mu)-S(\nu)|\le2h\bigl(\sqrt{C_n}+O(1)\bigr)+h^2$. So either $h$ stays away from $0$, or $h\ge(1+o(1))\,|S(\mu)-S(\nu)|/(2\sqrt{C_n})$. Since $\pe=2\sqrt{1-\ov^2}=2h\sqrt{1-h^2/4}$, the claim follows.
+\end{proof}
+
+\section{Two spacings}\label{sec:two}
+
+The condition~\eqref{eq:dio} needs three spacings, and this is not a defect of the proof. Take $\rho=\rho_1\otimes\rho_2$ with two qubit states $\rho_j=\operatorname{diag}(p_j,1-p_j)$, $\tfrac12<p_j<1$, spacings $a_j=\log p_j-\log(1-p_j)$ and ratio $\alpha=a_1/a_2$.\phantomsection\label{def:al} The spectrum of $\rho$ then has the spacings $a_1$, $a_2$ and $a_1+a_2$, of which two are independent. Assume that $\alpha$ is badly approximable, that is $\operatorname{dist}(k\alpha,\Z)\ge c/|k|$ for all integers $k\ne0$, as for every quadratic irrational. Write $v_j=p_j(1-p_j)$, so that $\sigma^2=v_1a_1^2+v_2a_2^2$, and put $\tau^2=v_1v_2a_2^2/\sigma^2$\phantomsection\label{def:tau}, $c_n=-n\log(p_1p_2)$ and $S_n=nS(\rho)$.\phantomsection\label{def:Sn} For $k\ne0$ let $\theta_k=2\pi(k\alpha-m_k)$ with $m_k$ the integer nearest to $k\alpha$, let $\xi_k=2\pi k/a_2-v_1a_1\theta_k/\sigma^2$\phantomsection\label{def:xik}, and set
+\begin{equation}\label{eq:Rn}
+\begin{gathered}
+R_n(s)=\sum_{0<|k|\le\sqrt n\log^2n}\frac{e^{-n\tau^2\theta_k^2/2}}{1-i\xi_k}\,e^{i\Phi_k(s)},\\
+\Phi_k(s)=\frac{2\pi k}{a_2}(c_n-s)+n(1-p_1)\theta_k-\frac{v_1a_1\theta_k}{\sigma^2}(S_n-s).
+\end{gathered}
+\end{equation}\phantomsection\label{def:Rn}
+Let $Z$ be a standard normal variable\phantomsection\label{def:Z} and $s=S_n+\sigma\sqrt n\,Z$.
+
+\begin{thm}[two independent spacings]\label{thm:two}
+In the setting above, with $\alpha$ badly approximable, for all $\mu,\nu$,
+\[
+\er(\rho^{\otimes n};\mu,\nu)=\E\Bigl|\frac{S(\mu)-S(\nu)}{\sigma\sqrt n}\,Z+R_n*(\lambda_\mu-\lambda_\nu)(s)\Bigr|+o(n^{-1/2}),
+\]
+where $R_n*\lambda_\mu(s)=\sum_j\mu_jR_n(s+\log\mu_j)$. Consequently
+\begin{equation}\label{eq:liminf}
+\liminf_{n\to\infty}\sqrt n\,\er(\rho^{\otimes n};\mu,\nu)\ge\sqrt{\frac{2}{\pi\sigma^2}}\,|S(\mu)-S(\nu)| .
+\end{equation}
+If moreover $m\ge2$ is such that $\log m/a_2\notin\Z+\Z\alpha$, then for borrowing $\log_2m$ ebits the limit superior of $\sqrt n\,\er_m(\rho^{\otimes n})$ is strictly larger than the right side of~\eqref{eq:liminf}. So the law~\eqref{eq:capacity} is false for two such spacings.
+\end{thm}
+
+If $S(\mu)=S(\nu)$, the first term inside the expectation drops out and only the arithmetic term remains, which is at most of order $n^{-1/2}$.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/twospacings}
+\caption{The error for one ebit with two spacings, divided by the three-spacing law $\log2\sqrt{2/(\pi C)}$. Points: exact computation from the spectrum. Lines: the formula of Theorem~\ref{thm:two}, which has no fitted parameter. Spacings $1$ and the golden ratio, and $1$ and $\sqrt2$.}\label{fig:twospacings}\end{figure}
+
+For $a_1=1$ and $a_2$ the golden ratio the exact ratio and the formula, integrated numerically with the sum cut at $|k|\le90\sqrt n$, are $1.224$ and $1.24$ at $n=100$, $1.206$ and $1.21$ at $n=260$, $1.215$ and $1.21$ at $n=1100$. When the ratio of the spacings is close to a simple fraction the arithmetic term dominates for a long time: for $1$ and $1.5+\pi/1000$, whose ratio is not known to be badly approximable, so that the theorem does not cover it, the exact ratio is $8.72$ at $n=1100$ and the formula gives $8.7$.
+
+\begin{proof}[Proof of the formula]
+Let $\mathfrak n$ and $p$ be as in Lemma~\ref{lem:point}; they come from the Edgeworth expansion near $\xi=0$, which does not use~\eqref{eq:dio}. Let\phantomsection\label{def:Gn}
+\[
+G_n(s)=\mathfrak n(s)\Bigl(1+\frac{p(z)}{\sqrt n}+R_n(s)\Bigr).
+\]
+We show that $\|g_n-G_n\|_2=O(n^{-3/4}/\log n)$. The transform of $g_n$ is $\phi(\xi)^n/(1-i\xi)$. Cut the line into the intervals\phantomsection\label{def:Ik} $I_k=\{\xi:|a_2\xi/2\pi-k|\le\tfrac12\}$, and write $\xi=2\pi k/a_2+t$ on $I_k$. Since $|p+(1-p)e^{ix}|^2=1-2p(1-p)(1-\cos x)$, there is $c>0$ with $|\phi(\xi)|^n\le e^{-cn(\theta_k^2+t^2)}$ on $I_k$. On $I_0$ the Edgeworth expansion gives an $L^2$ error $O(n^{-5/4})$. Call $k\ne0$ \emph{resonant} if $n\theta_k^2\le B\log n$, with $B$ large. The other $k$ contribute less than any fixed power of $n$. A resonant $k$ satisfies $|k|\ge c\sqrt{n/\log n}$, because $\alpha$ is badly approximable, and in a block $N\le|k|<2N$ there are at most $C(N\lambda+1)$ integers with $\operatorname{dist}(k\alpha,\Z)\le\lambda$. For resonant $k$, expanding $\log\bigl(p+(1-p)e^{ix}\bigr)=i(1-p)x-p(1-p)x^2/2+O(x^3)$ in both factors and completing the square in $t$ shows that, for $|\xi-\xi_k|\le n^{-1/2}\log n$,
+\[
+\frac{\phi(\xi)^n}{1-i\xi}=\widehat T_k(\xi)\bigl(1+O(n^{-1/2}\log^{3}n)\bigr),\qquad T_k(s)=\mathfrak n(s)\,\frac{e^{-n\tau^2\theta_k^2/2}}{1-i\xi_k}\,e^{i\Phi_k(s)},
+\]
+and that outside this range both $\phi(\xi)^n$ on $I_k$ and $\widehat T_k$ are smaller than any fixed power of $n$. The function $\widehat T_k$ is a Gaussian of width $n^{-1/2}$ about $\xi_k$. For resonant $k\le\sqrt n\log^2n$ the $L^2$ errors are therefore at most $n^{-3/4}|k|^{-1}$ times a power of $\log n$, and the sum of their squares is $O(n^{-5/2})$ up to logarithms. It remains to bound the resonant $k$ beyond $\sqrt n\log^2n$, which have no term in $G_n$. In a block $N\le|k|<2N$ with $N\ge\sqrt n$ the sum of $\int_{I_k}|\phi|^{2n}\xi^{-2}d\xi$ is at most $C(N/\sqrt n)N^{-2}n^{-1/2}=C/(Nn)$. Summing the blocks from $N=\sqrt n\log^2n$ gives $O(n^{-3/2}\log^{-2}n)$, which proves the claim.
+
+In a block $N\le|k|<2N$ there are at most $C(N\lambda+1)$ integers with $|\theta_k|\le\lambda$, and $|\theta_k|\ge c'/N$ for all of them. Hence the sum of $e^{-n\tau^2\theta_k^2/2}$ over the block is at most $C(N/\sqrt n+1)e^{-c''n/N^2}$ for some $c''>0$. Dividing by $N$ and summing over dyadic $N\le\sqrt n\log^2n$ gives $R_n=O(n^{-1/2}\log n)$. Dividing by $N^2$ instead gives $O(1/n)$ for the sum of $e^{-n\tau^2\theta_k^2/2}k^{-2}$ over all $k$.
+
+Both $g_n$ and $G_n$ have mass smaller than any given power of $n$ outside $|z|\le B\sqrt{\log n}$, for $B$ large, because $R_n$ is bounded. On that window the Cauchy--Schwarz inequality gives $\|g_n-G_n\|_1=o(n^{-1/2})$. By~\eqref{eq:identity}, $\er=\bigl\|\sum_j\mu_jg_n(\cdot+\log\mu_j)-\sum_j\nu_jg_n(\cdot+\log\nu_j)\bigr\|_1$. Replace $g_n$ by $G_n$ and expand $\mathfrak n(s+\log\mu_j)$ and $p$ as in Lemma~\ref{lem:point}. In $\int\mathfrak n\,|R_n|^2$ the cross terms are Gaussian Fourier transforms at frequencies of order $\sqrt n$ and are negligible, and the diagonal terms add to $O(1/n)$ by the block count. So the products of $R_n$ with these corrections are negligible, and the formula follows.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:liminf} and of the strict inequality]
+Put $a=(S(\mu)-S(\nu))/\sigma$ and\phantomsection\label{def:Wn} $W_n=\sqrt n\,R_n*(\lambda_\mu-\lambda_\nu)(s)$, so that the expectation in the theorem is $n^{-1/2}\E|aZ+W_n|$; changing the signs of $a$ and $W_n$ if necessary, $a>0$. Since $|x|\ge x\,\operatorname{sign}Z$,
+\[
+\E|aZ+W_n|\ge a\,\E|Z|+\E\bigl[\operatorname{sign}(Z)\,W_n\bigr].
+\]
+As a function of $Z$ the term $k$ of $W_n$ is a constant times $e^{i\lambda_kZ}$ with $\lambda_k=-\xi_k\sigma\sqrt n$, and $\E[\operatorname{sign}(Z)e^{i\lambda Z}]=O(1/\lambda)$. So the last expectation is at most a constant times the sum of $e^{-n\tau^2\theta_k^2/2}\,\xi_k^{-2}$, which tends to zero. This proves~\eqref{eq:liminf}.
+
+Now let $\mu$ be pure, $\nu$ maximally mixed of rank $m$ and $\beta'=\log m/a_2$. Let $q_j$ be the denominators of the continued fraction of $\alpha$.\phantomsection\label{def:cf} We claim that $\operatorname{dist}(q_j\beta',\Z)$ does not tend to zero. If it did, the nearest integers $r_j$ to $q_j\beta'$ would eventually satisfy the same recursion $r_{j+1}=d_{j+1}r_j+r_{j-1}$ as the $q_j$, the partial quotients $d_{j+1}$ being bounded. Then $r_j=uq_j+wp_j$ with the numerators $p_j$ and fixed $u,w$, which are integers because $q_jp_{j+1}-q_{j+1}p_j=\pm1$, and $\beta'=\lim r_j/q_j=u+w\alpha$. So there are $\eta>0$ and infinitely many $q=q_j$ with $\operatorname{dist}(q\beta',\Z)\ge\eta$. Take $n=q^2$ for these $q$. The coefficient of the term $k=q$ of $W_n$ then has modulus at least some $c_0>0$, since $|\theta_q|\le2\pi/q$, $\xi_q=2\pi q/a_2+O(1/q)$ and the factor coming from $\lambda_\mu-\lambda_\nu$ is $|1-e^{i\xi_q\log m}|$. Let $I=\{0<Z<\eps\}$. A term $k\ne q$ which is not negligible has $|k-q|\ge c\sqrt{n/\log n}$, since both $\theta_k$ and $\theta_q$ are small and $\alpha$ is badly approximable. So $\sum_{k\ne q}e^{-n\tau^2\theta_k^2/2}\,|k|^{-1}|k-q|^{-1}$ tends to zero, and testing $W_n$ against this one oscillation gives
+\[
+\E\bigl[|W_n|1_I\bigr]\ge\bigl|\E\bigl[W_ne^{-i\lambda_qZ}1_I\bigr]\bigr|\ge c_0\,\Pb(I)-o(1),
+\]
+while $\E[W_n1_I]=o(1)$. Hence $\E[(W_n)_-1_I]\ge c_0\Pb(I)/2-o(1)$. Finally
+\begin{multline*}
+\E|aZ+W_n|-\E\bigl[\operatorname{sign}(Z)(aZ+W_n)\bigr]\\
+=2\,\E\bigl[(aZ+W_n)_-1_{Z>0}+(aZ+W_n)_+1_{Z<0}\bigr]\ge2\,\E\bigl[((W_n)_--a\eps)1_I\bigr],
+\end{multline*}
+and for $\eps=c_0/(4a)$ the right side is at least $c_0\Pb(I)/2-o(1)$.
+\end{proof}
+
+The two-sided error has the floor of Proposition~\ref{prop:floor}, but in computations it does not reach it even when the one-sided error obeys its law. Take $m=2$ and $a_2=\log2$, so that $\log m\in a_2\Z$. For $a_1=a_2(1+\sqrt5)/2$ and $n=1800$ the one-sided error divided by $\log2\sqrt{2/(\pi C)}$ is $0.999$, while the two-sided error divided by $\log2/\sqrt C$ is $1.045$; for $a_1=a_2\sqrt2$ the two numbers are $0.999$ and $1.035$. A heuristic reason is that the two-sided error is an $L^2$ distance between the inverses of two rank curves whose slopes oscillate by an amount of order one, so that Jensen's inequality adds a factor. We have not proved this.
+
+\section{Commuting lattice systems}\label{sec:type}
+
+Let $A$ be the quasi-local algebra of $\Z^d$\phantomsection\label{def:A} with the full matrix algebra $M_k(\C)$, $k\ge2$, at each site, and let $H$ be the formal sum\phantomsection\label{def:Ha} of the translates of finitely many self-adjoint local terms, all of which commute. The dynamics is $\alpha_t(a)=e^{itH_a}ae^{-itH_a}$, where $H_a$ is the sum of the terms which do not commute with the local operator $a$. Let $\omega$ be a translation invariant extremal $(\alpha,\beta)$-KMS state\phantomsection\label{def:om} with $0<\beta<\infty$; this means here that $\omega$ is translation invariant and extremal among all $(\alpha,\beta)$-KMS states. Let $\pi$ be its representation with cyclic vector $\Omega$, and let $M=\pi(A)''$.\phantomsection\label{def:M}
+
+\begin{thm}\label{thm:type}
+The set $D$ is a subgroup of $\R$.\phantomsection\label{def:SM} The algebra $M$ is a hyperfinite factor, of type $\mathrm{II}_1$ if $D=\{0\}$. If $D\ne\{0\}$ then $S(M)=\{0\}\cup e^{\beta\overline D}$, where $S$ is Connes' invariant, so $M$ has type $\mathrm{III}_{e^{-\beta g}}$ if $D=g\Z$ with $g>0$, and type $\mathrm{III}_1$ if $D$ is dense.
+\end{thm}
+
+\begin{proof}
+If $a,a'$ are local with frequencies $\gamma,\gamma'$ and $x$ is large, then $a\,\tau_x(a')$, where $\tau_x$ is translation, is a nonzero operator of frequency $\gamma+\gamma'$; and $a^*$ has frequency $-\gamma$. So $D$ is a group. Extremality makes $M$ a factor, and $A$ is an inductive limit of matrix algebras, so $M$ is hyperfinite. The modular group of $\Omega$ is $\sigma_t=\alpha_{-\beta t}$ extended to $M$, and $\Omega$ is separating. Every local operator is a finite sum of eigenoperators with frequencies in $D$, so the Arveson spectrum of $\sigma$ lies in $\beta\overline D$. If $D=\{0\}$ then $\sigma$ is trivial and $\Omega$ gives a faithful trace on the infinite dimensional factor $M$, which is therefore of type $\mathrm{II}_1$. Let $D\ne\{0\}$.
+
+By~\cite{Con73} it suffices to show that for every nonzero projection $e$ in the centraliser $M^\sigma$ and every $\gamma\in D$ the number $-\beta\gamma$ lies in the spectrum of $\sigma$ on $eMe$. \phantomsection\label{def:ax}Take a local $a\ne0$ of frequency $\gamma$ and let $a_x=\pi(\tau_x a)$. Then $e a_x e$ satisfies $\sigma_t(ea_xe)=e^{-i\beta\gamma t}ea_xe$, and we show that it is not zero for large $x$.
+
+First, $\|[y,a_x]\Omega\|\to0$ for every $y\in M$. This is clear for local $y$. For general $y$ use that right multiplication by an eigenoperator is bounded on $M\Omega$, $\|za_x\Omega\|\le e^{\beta|\gamma|/2}\|a\|\,\|z\Omega\|$, and approximate $y$ strongly by local operators. Second, every weak limit point of $a_x^*a_x$ commutes with $\pi(A)$ and lies in $M$, so it is a scalar, and by translation invariance it equals $\omega(a^*a)$. Third, since $e$ is in the centraliser, $e\Omega=e'\Omega$ with the projection $e'=JeJ\in M'$. Hence
+\[
+ea_xe\,\Omega=e'ea_x\Omega=e'a_xe\,\Omega+o(1)=e'a_x\Omega+o(1),
+\]
+and
+\[
+\|e'a_x\Omega\|^2=\langle\Omega,e'a_x^*a_x\Omega\rangle\to\omega(a^*a)\,\|e\Omega\|^2 .
+\]
+Both factors are positive because $\Omega$ is separating.
+\end{proof}
+
+\begin{cor}\label{cor:embez}
+Let $\Omega$ be the thermal vector of Theorem~\ref{thm:type}, shared between $M$ and $M'$. If $D$ is dense, every normal state of $M$ is embezzling to arbitrary accuracy. If $D=g\Z$ with $g>0$, the largest embezzlement error over normal states of $M$ is $2\tanh(\beta g/4)$.
+\end{cor}
+
+\begin{proof}
+Combine Theorem~\ref{thm:type} with the values of the invariants in~\cite[Theorem~E]{vLSWW24}, noting that $2(1-\sqrt\lambda)/(1+\sqrt\lambda)=2\tanh(\beta g/4)$ for $\lambda=e^{-\beta g}$.
+\end{proof}
+
+The constant can be read from the motion of the system.\phantomsection\label{def:gg} If $D=g\Z$ with $g>0$, all local frequencies are multiples of $g$, so the dynamics repeats itself with period $\tau=2\pi/g$ (in units with $\hbar=1$), and
+\[
+2\tanh\frac{\beta g}{4}=2\tanh\frac{\pi\beta}{2\tau}.
+\]
+The largest embezzlement error therefore depends only on the temperature and the recurrence time. It is close to $2$ when $\beta$ is large compared with $\tau$, and close to $0$ when the recurrence is slow on the thermal time scale.
+
+The set $D$ depends only on the interaction. So the type does not see thermal phase transitions: if several translation invariant extremal KMS states coexist at the same $\beta$, they all generate factors with the same $S$-invariant. An example is the toric code with its plaquette term replaced by $-K\sum B_pB_q$, $K>0$, over neighbouring plaquettes: the fluxes form a two dimensional Ising model in zero field, with two ordered phases at low temperature. Each phase gives a KMS state of the quantum system, with charges independent of the fluxes and of each other, and this state is extremal among all KMS states. Indeed, a KMS state vanishes on every product of Pauli matrices which anticommutes with a vertex or plaquette operator, so it is given by the law of the values of these operators, and local operators flip an even number of the values of each kind. Suppose that the state is a convex combination, with positive weights, of two KMS states. Their laws then have bounded densities with respect to its law, and since the KMS condition fixes how all three laws change under such flips, these densities are invariant under them. So the state is extremal if every event invariant under these flips has probability zero or one. This is so for events invariant under all finite flips, since the Ising phase is extremal and the charges are independent. So if an event invariant under the even flips had probability strictly between zero and one, splitting its indicator according to the parities of the numbers of flipped fluxes and charges would give a function $f\neq0$ of these values, $|f|\le1$, which changes sign under every single flip of one kind, say of the fluxes. Conditionally on all other values, $N$ non-adjacent fluxes are independent, each with a mean of modulus at most $\tanh4\beta K$, so $|\E fu|\le\tanh^N4\beta K$ for every function $u$ of finitely many other values with $|u|\le1$. Such fluxes can be chosen for every $N$ away from any finite set, so $\E fu=0$ and $f=0$, a contradiction. For the charges, which are independent with a mean of modulus less than one, the argument is the same.
+
+\section{The quantum double}\label{sec:qd}
+
+Let $G$ be a finite group with more than one element.\phantomsection\label{def:G} In Kitaev's model~\cite{Kit03} on $\Z^2$ each edge carries $\C[G]$, each vertex has the projections $P_v^\rho$\phantomsection\label{def:PB} onto the gauge isotypic components, labelled by irreducible representations $\rho$, and each plaquette has the projections $B_p^C$ onto connections whose holonomy around $p$ lies in the conjugacy class $C$. Let
+\[
+H=\sum_v\sum_\rho e(\rho)P_v^\rho+\sum_p\sum_Ch(C)B_p^C
+\]
+with real $e,h$ vanishing at the trivial representation and the trivial class.\phantomsection\label{def:eh} All terms commute. The standard model is $e=J_v$ and $h=J_p$ off the trivial labels.
+
+\begin{thm}\label{thm:qd}
+$D=D_h+D_e$, where\phantomsection\label{def:De}
+\begin{gather*}
+D_h=\Bigl\{\sum_Cn_Ch(C):\ n_C\in\Z,\ \sum_Cn_C[C]=0\ \text{in}\ G/[G,G]\Bigr\},\\
+D_e=\Bigl\{\sum_\rho n_\rho e(\rho):\ n_\rho\in\Z,\ \prod_\rho\omega_\rho^{\,n_\rho}=1\Bigr\},
+\end{gather*}
+and $\omega_\rho$ is the central character of $\rho$ on the centre of $G$.
+\end{thm}
+
+\begin{proof}
+Let $a$ be an eigenoperator supported well inside a disc $\Lambda$. It commutes with the holonomy around the boundary of $\Lambda$, so it preserves the product over the plaquettes of $\Lambda$ of the classes $[C_p]$ in $G/[G,G]$. For $z$ in the centre of $G$, the gauge transformation by $z$ at every vertex of $\Lambda$ acts only on edges crossing the boundary, so $a$ commutes with it, and it acts on the joint eigenspaces of the vertex projections by $\prod_v\omega_{\rho_v}(z)$. Hence a frequency of $a$ is a difference of energies of two configurations with the same flux class in $G/[G,G]$ and the same central character, which gives $D\subset D_h+D_e$.
+
+For the reverse inclusion, the group of vectors $(n_C)$ in $D_h$ is generated by lists $C_1,\dots,C_k$ with $1\in C_1\cdots C_k$: modulo those lists the free abelian group on the classes satisfies $[g]+[g']=[gg']$ and therefore is $G/[G,G]$ (for the charges the corresponding statement is the universal grading of the representation category~\cite{GN08}). Given such a list, the plaquette holonomies of a disc are free variables subject only to their ordered product being the boundary holonomy, so there is a connection with holonomies in $C_i$ at chosen plaquettes $p_i$, flat elsewhere, and with trivial boundary. Let $Q_0$ and $Q_1$ be the products of the plaquette and vertex projections on and around the disc, for the vacuum and for the new fluxes with trivial charges, and let $Y$ be the product of edge multiplications which carries the trivial connection to this one. Then $Q_1YQ_0$ is a local eigenoperator of frequency $\sum h(C_i)$. It is not zero: in the basis of connections all coefficients of $Q_0$, $Y$ and $Q_1$ are nonnegative, and the coefficient of $Q_1YQ_0$ from the trivial connection to the new one is positive. In the same way the vectors in $D_e$ are generated by lists $\rho_1,\dots,\rho_k$ whose tensor product contains the invariants, and for such a list there is a nonzero function $f(g_{v_1},\dots,g_{v_k})$ of the gauge parameters at chosen vertices $v_i$, unchanged when every $g_{v_i}$ is multiplied on the right by the same element and carrying charge $\rho_i$ at $v_i$~\cite{Kit03}. On flat connections $g_ug_v^{-1}$ such an $f$ is a function $F$ of holonomies, and $Q_1FQ_0$, with $Q_1$ now the projection for the new charges and no fluxes, is a nonzero local eigenoperator of frequency $\sum e(\rho_i)$.
+\end{proof}
+
+\begin{cor}\label{cor:std}
+In the standard model $D=J_p\Z+J_v\Z$ if $G\ne\Z/2$, and $D=2J_p\Z+2J_v\Z$ if $G=\Z/2$. Hence for $J_p=J_v=J>0$ every translation invariant extremal KMS state at $\beta$ generates the factor of type $\mathrm{III}_{e^{-\beta J}}$, or $\mathrm{III}_{e^{-2\beta J}}$ for the toric code. If $J_p/J_v$ is irrational, the type is $\mathrm{III}_1$ and the thermal state embezzles.
+\end{cor}
+
+\begin{proof}
+Let $J$ be $J_p$ or $J_v$, and consider fluxes or charges accordingly. Two excitations of conjugate type can always be created, so $2J\in D$. If $G\ne\Z/2$ there are also three nontrivial group elements with product one, and three nontrivial representations whose tensor product contains the invariants: for the elements, in any group with at least three elements, take $g_1,g_2\ne1$ with $g_1g_2\ne1$, and $(g_1g_2)^{-1}$; for the representations, if $G$ is abelian apply the same to its dual group, and otherwise take $\rho$ of dimension above one, $\rho^*$ and a nontrivial constituent of $\rho^*\otimes\rho$. So $J=3J-2J\in D$. For $\Z/2$ only even numbers occur.
+\end{proof}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/parity}
+\caption{Toric code: a local operator creates plaquette excitations only in pairs, so ratios of Boltzmann weights are even powers of $e^{-\beta J}$.}\label{fig:parity}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/typemap}
+\caption{Type of the thermal factor of the toric code in the plane of the two couplings: $\mathrm{III}_\lambda$ on the rays of rational slope, coloured by $\lambda$, and $\mathrm{III}_1$ elsewhere.}\label{fig:typemap}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/lambdabeta}
+\caption{$\lambda$ against $\beta J$ for the toric code and for every other group.}\label{fig:lambdabeta}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/grading}
+\caption{The two gradings which limit what a local operator can create: fluxes by $G/[G,G]$, charges by the dual of the centre.}\label{fig:grading}\end{figure}
+
+\section{Computations}\label{sec:numerics}
+
+For $n$ independent two-level systems the spectrum has $n+1$ distinct values with binomial multiplicities, and~\eqref{eq:err} is evaluated exactly by walking the two sorted lists together with their multiplicities. With several species the work is the product of the numbers of levels, so capacities of a few hundred are reached in seconds. The toric code on a closed surface keeps only even numbers of excitations of each kind.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/toric}
+\caption{The toric code spectrum (only even numbers of excitations) against the free spectrum: the plateaus are those of spacing $2L$ and of spacing $L$.}\label{fig:toric}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/spectra}
+\caption{Sorted spectra on a logarithmic scale for one and for three spacings.}\label{fig:spectra}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/shifts}
+\caption{$g_n$ and its shift by $\log 2$, for one spacing and for three.}\label{fig:shifts}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/mixed}
+\caption{The error for targets of unequal entropy against $|S(\mu)-S(\nu)|$: the slope is $\sqrt{2/(\pi C)}$.}\label{fig:mixed}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/temperature}
+\caption{The error for one ebit against temperature for $75$ two-level systems: all with one gap, or $25$ with each of three gaps.}\label{fig:temperature}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/capacityT}
+\caption{Capacity against temperature for the same systems.}\label{fig:capacityT}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/irrational}
+\caption{The error against the ratio of two couplings at fixed size.}\label{fig:irrational}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/syk}
+\caption{The Sachdev--Ye--Kitaev model with $22$ Majorana fermions: error of borrowing one ebit from its thermofield double (points) against $\log2\sqrt{2/(\pi C)}$ (curve), where $C=\beta^2\operatorname{Var}(H)$. Here $C$ lies between $0.3$ and $1.7$; the points are within a few per cent of the curve for $\beta\ge4$ and below it at high temperature.}\label{fig:syk}\end{figure}
+
+\section{A proposed experiment}\label{sec:exp}
+
+Take $n$ pairs of qubits in the states $\sqrt{p}\,|00\rangle+\sqrt{1-p}\,|11\rangle$, one qubit of each pair with Alice and one with Bob, and one further qubit each in $|0\rangle$. The optimal unitaries of~\eqref{eq:err} are permutations of the computational basis, the same on both sides: each side sorts its $(n+1)$-bit strings by their probability, which for a single angle means by weight. A sorting permutation is a reversible classical circuit, so the protocol needs no entangling operation between the two sides. The final state of the extra pair is then within the two-sided error of a Bell pair, and that of the $n$ pairs within the same distance of their initial state; this error need not be small for $n\le14$. The pair can be tested by measuring the three correlators $XX$, $YY$ and $ZZ$. The weight distribution on each side tests only diagonal entries of the state of the $n$ pairs: it can show a disturbance, but cannot certify that they returned to their initial state. Using pairs of one angle tests the plateau of Theorem~\ref{thm:spaced}; mixing three angles tests the decay of Theorem~\ref{thm:capacity}. Figure~\ref{fig:experiment} gives the predicted numbers for $n\le14$.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/experiment}
+\caption{Predicted fidelity of the borrowed pair and disturbance of the catalyst for $n\le14$ pairs.}\label{fig:experiment}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.82\linewidth]{figs/circuit}
+\caption{The protocol for $n=3$.}\label{fig:circuit}\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Theorem~\ref{thm:two} treats two spacings with a badly approximable ratio. What is $\liminf$ and $\limsup$ of $\sqrt n\,\er_m$ for a given quadratic ratio, is the sequence asymptotically periodic in $\log n$, and what happens for ratios which are very close to rationals? What is the two-sided error there? The formula reduces the first two questions to the values of a trigonometric sum with boundedly many significant terms whose coefficients and phases move with $n$; the proof of the strict inequality only shows that one term does not vanish.
+\item Verify the hypotheses of Proposition~\ref{prop:smooth} for a chaotic many-body Hamiltonian, for instance a random matrix or the SYK model. For independent sites the proof uses that the characteristic function factorises; for an interacting spectrum one needs a local limit theorem for the density of states at the scale of the temperature, uniform enough in $L^1$.
+\item Is the constant $2\tanh(\beta g/4)$ of Corollary~\ref{cor:embez} stable under small non-commuting perturbations of the interaction? The proof of Theorem~\ref{thm:type} uses exact eigenoperators of the dynamics, which a generic perturbation destroys, and type $\mathrm{III}_1$ is what one expects then.
+\item Find the rate of $\er_m$ for the thermofield double of a critical chain, where the capacity grows like the logarithm of the length. The spectrum is then not a sum of independent terms and neither theorem applies.
+\item What is the optimal error if classical communication is free? The identity~\eqref{eq:identity} is for unitaries; for majorisation the same surprisal variables appear~\cite{ZLC26} but the optimum is not a translation distance.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright The programs which produce the figures and the numerical values are at
+\url{https://github.com/yspennstate/how-well-does-a-thermofield-double-embezzle}.
+No proof depends on a computation. A public description of Math Brain, a shared memory in which
+claims and proofs are recorded and looked up, is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+
+This research was carried out within the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}, which is developed with Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainPaper,MathBrainRepo} on the Brain framework~\cite{BrainFramework}, proposed the statements, proved them, wrote the programs and wrote the text of this paper under the author's direction. The identity of Section~\ref{sec:identity} is the type I case of a theorem of Haagerup and St\o rmer~\cite{HS90}, and the values of the embezzlement invariants are those of van Luijk, Stottmeister, Werner and Wilming~\cite{vLSWW24}. The task is that of van Dam and Hayden~\cite{vDH03}; types of equilibrium states go back to Araki and Woods~\cite{AW68} and Hugenholtz~\cite{Hug67}; the type criterion is Connes'~\cite{Con73} and the lattice model of Section~\ref{sec:qd} is Kitaev's~\cite{Kit03}. Other instances of Claude Sonnet 5.6 checked the proofs, and a further one that had not written the draft read the proofs and the cited work before release. There has been no independent review by a mathematician. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{AW68} H.~Araki and E.~J.~Woods, A classification of factors, \emph{Publ. Res. Inst. Math. Sci.} \textbf{4} (1968), 51--130.
+\bibitem{BNW22} P.~Boes, N.~H.~Y.~Ng and H.~Wilming, Variance of relative surprisal as single-shot quantifier, \emph{PRX Quantum} \textbf{3} (2022), 010325, arXiv:2009.08391.
+\bibitem{CPW23} V.~Chandrasekaran, G.~Penington and E.~Witten, Large $N$ algebras and generalized entropy, \emph{J. High Energy Phys.} (2023), arXiv:2209.10454.
+\bibitem{Con73} A.~Connes, Une classification des facteurs de type III, \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{6} (1973), 133--252.
+\bibitem{dBJK19} J.~de Boer, J.~J\"arvel\"a and E.~Keski-Vakkuri, Aspects of capacity of entanglement, \emph{Phys. Rev. D} \textbf{99} (2019), 066012, arXiv:1807.07357.
+\bibitem{GN08} S.~Gelaki and D.~Nikshych, Nilpotent fusion categories, \emph{Adv. Math.} \textbf{217} (2008), 1053--1071, arXiv:math/0610726.
+\bibitem{KOPAI26} M.~Karjula, T.~Ojanen, K.~P\"oyh\"onen, T.~Ala-Nissila and M.~N.~Ivaki, Universal entanglement embezzlement and divergent nonlocal magic from generic local chaotic quantum evolution, arXiv:2609.18691.
+\bibitem{vDH03} W.~van Dam and P.~Hayden, Universal entanglement transformations without communication, \emph{Phys. Rev. A} \textbf{67} (2003), 060302.
+\bibitem{HS90} U.~Haagerup and E.~St\o rmer, Equivalence of normal states on von Neumann algebras and the flow of weights, \emph{Adv. Math.} \textbf{83} (1990), 180--262.
+\bibitem{Hug67} N.~M.~Hugenholtz, On the factor type of equilibrium states in quantum statistical mechanics, \emph{Comm. Math. Phys.} \textbf{6} (1967), 189--193.
+\bibitem{Kit03} A.~Yu.~Kitaev, Fault-tolerant quantum computation by anyons, \emph{Ann. Physics} \textbf{303} (2003), 2--30.
+\bibitem{LL23} S.~Leutheusser and H.~Liu, Emergent times in holographic duality, \emph{Phys. Rev. D} \textbf{108} (2023), 086020, arXiv:2112.12156.
+\bibitem{vLSWW24} L.~van Luijk, A.~Stottmeister, R.~F.~Werner and H.~Wilming, Embezzlement of entanglement, quantum fields, and the classification of von Neumann algebras, arXiv:2401.07299.
+\bibitem{vLSWW24b} L.~van Luijk, A.~Stottmeister, R.~F.~Werner and H.~Wilming, Relativistic quantum fields are universal entanglement embezzlers, \emph{Phys. Rev. Lett.} \textbf{133} (2024), 261602; arXiv:2401.07292.
+\bibitem{Mal03} J.~Maldacena, Eternal black holes in anti-de Sitter, \emph{J. High Energy Phys.} (2003), no.~4, 021, arXiv:hep-th/0106112.
+\bibitem{MS13} J.~Maldacena and L.~Susskind, Cool horizons for entangled black holes, \emph{Fortschr. Phys.} \textbf{61} (2013), 781--811, arXiv:1306.0533.
+\bibitem{Mir60} L.~Mirsky, Symmetric gauge functions and unitarily invariant norms, \emph{Quart. J. Math. Oxford} \textbf{11} (1960), 50--59.
+\bibitem{Oga22} Y.~Ogata, Type of local von Neumann algebras in abelian quantum double model, arXiv:2212.09036.
+\bibitem{Wit22} E.~Witten, Gravity and the crossed product, \emph{J. High Energy Phys.} (2022), arXiv:2112.12828.
+\bibitem{ZLC26} S.-X.~Zhang, S.~Liu and Y.-Q.~Chen, Entanglement embezzlement from diffusive hydrodynamics, arXiv:2609.26362.
+\bibitem{Sie26} P. Sierant, \emph{Exact quantification of nonlocal magic}, arXiv:2608.28563, 2026.
+\bibitem{AST26} S. Aditya, P. Sierant and X. Turkeshi, \emph{Nonlocal magic spreading in many-body quantum dynamics: from chaotic evolution to quasi-particle picture in integrable models}, arXiv:2609.20951, 2026.
+\bibitem{Shm26} Y. Shmalo, \emph{The best fidelity of entanglement embezzlement}, 2026. \url{https://github.com/yspennstate/best-fidelity-of-entanglement-embezzlement}
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\appendix
+\renewcommand{\arraystretch}{1.12}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+Letters which live inside one argument are defined there and are not listed.
+\renewcommand{\arraystretch}{1.3}\ifdefined\pdflinkmargin\pdflinkmargin=0pt\relax\fi %
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}p{0.1\linewidth}p{0.1\linewidth}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+$\rho$, $d$ & catalyst marginal and its dimension & \S\ref{sec:intro} & \hyperref[def:rho]{p.~\pageref*{def:rho}}\\
+$\mu$, $\nu$, $m$ & marginals of the two target states, their dimension & \S\ref{sec:intro} & \hyperref[def:mu]{p.~\pageref*{def:mu}}\\
+$\er(\rho;\mu,\nu)$ & smallest error of the local conversion & \S\ref{sec:intro} & \hyperref[def:err]{p.~\pageref*{def:err}}\\
+$E_\rho$ & surprisal of $\rho$ & \S\ref{sec:intro} & \hyperref[def:surp]{p.~\pageref*{def:surp}}\\
+$S(\rho)$ & entropy, the mean of $E_\rho$ & \S\ref{sec:intro} & \hyperref[def:ent]{p.~\pageref*{def:ent}}\\
+$X$ & exponential variable of mean one & \S\ref{sec:intro} & \hyperref[def:X]{p.~\pageref*{def:X}}\\
+$g_\rho$ & density of $E_\rho+X$ & \S\ref{sec:intro} & \hyperref[def:g]{p.~\pageref*{def:g}}\\
+$\lambda_\mu$ & law of $E_\mu$ & \S\ref{sec:intro} & \hyperref[def:lam]{p.~\pageref*{def:lam}}\\
+$\Omega$ & vector shared by the two sides with marginal $\rho$ & \S\ref{sec:intro} & \hyperref[def:Om]{p.~\pageref*{def:Om}}\\
+$\er_m(\rho)$ & error of borrowing $\log_2m$ ebits & \S\ref{sec:intro} & \hyperref[def:erm]{p.~\pageref*{def:erm}}\\
+$c_n$, $L$ & offset and spacing of the values of the surprisal & \S\ref{sec:intro} & \hyperref[def:L]{p.~\pageref*{def:L}}\\
+$K_n$ & surprisal in units of the spacing & \S\ref{sec:intro} & \hyperref[def:K]{p.~\pageref*{def:K}}\\
+$w_L$ & sawtooth density on the circle of length $L$ & \S\ref{sec:intro} & \hyperref[def:w]{p.~\pageref*{def:w}}\\
+$F_L(t)$ & distance between $w_L$ and its rotation by $t$ & \S\ref{sec:intro} & \hyperref[def:F]{p.~\pageref*{def:F}}\\
+$p_j$ & eigenvalues of $\rho$ & \S\ref{sec:intro} & \hyperref[def:pj]{p.~\pageref*{def:pj}}\\
+$a_1,\dots,a_r$ & distinct spacings $\log p_0-\log p_j$ & \S\ref{sec:intro} & \hyperref[def:a]{p.~\pageref*{def:a}}\\
+$\sigma^2$ & variance of the surprisal of one copy & \S\ref{sec:intro} & \hyperref[def:sig]{p.~\pageref*{def:sig}}\\
+$c$, $\gamma$ & constants of the Diophantine condition & \S\ref{sec:intro} & \hyperref[def:dio]{p.~\pageref*{def:dio}}\\
+$\beta$, $h$, $H$ & inverse temperature, one site Hamiltonian, sum over $n$ copies & \S\ref{sec:intro} & \hyperref[def:beta]{p.~\pageref*{def:beta}}\\
+$C$, $C_n$ & capacity of entanglement, the variance of the surprisal & \S\ref{sec:intro} & \hyperref[def:C]{p.~\pageref*{def:C}}\\
+$D$ & set of frequencies of local operators & \S\ref{sec:intro} & \hyperref[def:D]{p.~\pageref*{def:D}}\\
+$\alpha_t$ & dynamics of the lattice system & \S\ref{sec:intro} & \hyperref[def:alt]{p.~\pageref*{def:alt}}\\
+$N_\rho(t)$ & number of eigenvalues above $t$ & \S\ref{sec:identity} & \hyperref[def:N]{p.~\pageref*{def:N}}\\
+$q_k$, $\tau_n$ & law of $K_n$ and the distance to its shift & \S\ref{sec:spaced} & \hyperref[def:qk]{p.~\pageref*{def:qk}}\\
+$\mathfrak n_{m,s^2}$ & normal density & \S\ref{sec:capacity} & \hyperref[def:nn]{p.~\pageref*{def:nn}}\\
+$s_n$, $h_n$, $m_n$ & widths, comparison functions and centres & \S\ref{sec:capacity} & \hyperref[def:hn]{p.~\pageref*{def:hn}}\\
+$W^{2,1}$ & functions with two integrable derivatives & \S\ref{sec:capacity} & \hyperref[def:sob]{p.~\pageref*{def:sob}}\\
+$\Delta$ & the signed measure $\lambda_\mu-\lambda_\nu$ & \S\ref{sec:capacity} & \hyperref[def:Del]{p.~\pageref*{def:Del}}\\
+$\phi$ & characteristic function of $E_\rho$ & \S\ref{sec:capacity} & \hyperref[def:phi]{p.~\pageref*{def:phi}}\\
+$b(\xi)$ & distance of the frequency $\xi$ to resonance & \S\ref{sec:capacity} & \hyperref[def:b]{p.~\pageref*{def:b}}\\
+$\kappa$, $I(n)$ & constant and integral of the resonance lemma & \S\ref{sec:capacity} & \hyperref[def:kap]{p.~\pageref*{def:kap}}\\
+$\chi$, $\chi_w$ & smoothing function with compact Fourier support, its rescaling & \S\ref{sec:capacity} & \hyperref[def:chi]{p.~\pageref*{def:chi}}\\
+$\pe(\rho;\mu,\nu)$ & smallest error for the shared pure states & \S\ref{sec:pure} & \hyperref[def:pe]{p.~\pageref*{def:pe}}\\
+$\Phi_\mu$, $\Phi_\nu$, $P_\mu$, $U$, $V$ & target vectors, their projections, local unitaries & \S\ref{sec:pure} & \hyperref[def:Phi]{p.~\pageref*{def:Phi}}\\
+$a_i$, $b_i$ & decreasing eigenvalues of $\rho\otimes\mu$ and $\rho\otimes\nu$ & \S\ref{sec:pure} & \hyperref[def:ai]{p.~\pageref*{def:ai}}\\
+$\ov$ & largest overlap of the two vectors & \S\ref{sec:pure} & \hyperref[def:ov]{p.~\pageref*{def:ov}}\\
+$f_\mu$, $s_\mu$ & counting function of the eigenvalues and its inverse & \S\ref{sec:pure} & \hyperref[def:fmu]{p.~\pageref*{def:fmu}}\\
+$\ell_\mu$ & the quantity $\log(w_L*\lambda_\mu)$ & \S\ref{sec:pure} & \hyperref[def:ell]{p.~\pageref*{def:ell}}\\
+$z$ & normalised surprisal $(s-nS(\rho))/(\sigma\sqrt n)$ & \S\ref{sec:pure} & \hyperref[def:z]{p.~\pageref*{def:z}}\\
+$p(z)$, $\kappa_3$ & first Edgeworth correction, third cumulant & \S\ref{sec:pure} & \hyperref[def:kt]{p.~\pageref*{def:kt}}\\
+$\mathcal I$, $T$ & ranks in the central window, its half width & \S\ref{sec:pure} & \hyperref[def:cI]{p.~\pageref*{def:cI}}\\
+$\zeta$ & the scaled entropy difference $(S(\mu)-S(\nu))/(\sigma\sqrt n)$ & \S\ref{sec:pure} & \hyperref[def:zeta]{p.~\pageref*{def:zeta}}\\
+$\rho_1$, $\rho_2$, $\alpha$ & two qubit states and the ratio of their spacings & \S\ref{sec:two} & \hyperref[def:al]{p.~\pageref*{def:al}}\\
+$v_j$, $\tau^2$ & one qubit variances, width of the resonance weights & \S\ref{sec:two} & \hyperref[def:tau]{p.~\pageref*{def:tau}}\\
+$c_n$, $S_n$ & $-n\log(p_1p_2)$ and $nS(\rho)$ & \S\ref{sec:two} & \hyperref[def:Sn]{p.~\pageref*{def:Sn}}\\
+$\theta_k$, $\xi_k$ & phase of the $k$th resonance and its frequency & \S\ref{sec:two} & \hyperref[def:xik]{p.~\pageref*{def:xik}}\\
+$m_k$ & integer nearest to $k\alpha$ & \S\ref{sec:two} & \hyperref[def:xik]{p.~\pageref*{def:xik}}\\
+$R_n$, $\Phi_k$ & arithmetic term and its phases & \S\ref{sec:two} & \hyperref[def:Rn]{p.~\pageref*{def:Rn}}\\
+$Z$ & standard normal variable & \S\ref{sec:two} & \hyperref[def:Z]{p.~\pageref*{def:Z}}\\
+$G_n$ & comparison density with the arithmetic term & \S\ref{sec:two} & \hyperref[def:Gn]{p.~\pageref*{def:Gn}}\\
+$I_k$, $T_k$ & frequency intervals and resonant terms & \S\ref{sec:two} & \hyperref[def:Ik]{p.~\pageref*{def:Ik}}\\
+$W_n$ & the rescaled convolution $\sqrt n\,R_n*(\lambda_\mu-\lambda_\nu)(s)$ & \S\ref{sec:two} & \hyperref[def:Wn]{p.~\pageref*{def:Wn}}\\
+$q_j$, $r_j$ & continued fraction denominators of $\alpha$, nearest integers & \S\ref{sec:two} & \hyperref[def:cf]{p.~\pageref*{def:cf}}\\
+$A$ & quasi-local algebra of the lattice & \S\ref{sec:type} & \hyperref[def:A]{p.~\pageref*{def:A}}\\
+$H$, $H_a$ & commuting lattice Hamiltonian, its part acting on $a$ & \S\ref{sec:type} & \hyperref[def:Ha]{p.~\pageref*{def:Ha}}\\
+$\omega$, $\pi$ & extremal KMS state and its representation & \S\ref{sec:type} & \hyperref[def:om]{p.~\pageref*{def:om}}\\
+$M$ & factor of the thermal representation & \S\ref{sec:type} & \hyperref[def:M]{p.~\pageref*{def:M}}\\
+$S(M)$, $\mathrm{III}_\lambda$ & Connes' invariant and the type it defines & \S\ref{sec:type} & \hyperref[def:SM]{p.~\pageref*{def:SM}}\\
+$g$, $\tau$ & generator of $D$ and the recurrence time $2\pi/g$ & \S\ref{sec:type} & \hyperref[def:gg]{p.~\pageref*{def:gg}}\\
+$G$ & finite group of the quantum double & \S\ref{sec:qd} & \hyperref[def:G]{p.~\pageref*{def:G}}\\
+$P_v^\rho$, $B_p^C$ & vertex and plaquette projections & \S\ref{sec:qd} & \hyperref[def:PB]{p.~\pageref*{def:PB}}\\
+$e(\rho)$, $h(C)$, $J_v$, $J_p$ & charge and flux energies, standard couplings & \S\ref{sec:qd} & \hyperref[def:eh]{p.~\pageref*{def:eh}}\\
+$D_e$, $D_h$, $\omega_\rho$ & charge and flux parts of $D$, central character & \S\ref{sec:qd} & \hyperref[def:De]{p.~\pageref*{def:De}}\\
+$a^{\downarrow}_1$, $a^{\downarrow}_i$ & largest eigenvalue, eigenvalues in decreasing order & \S\ref{sec:identity} & \hyperref[def:adown]{p.~\pageref*{def:adown}}\\
+$g_n$ & densities of the surprisal plus exponential along a sequence & \S\ref{sec:capacity} & \hyperref[def:gnprop]{p.~\pageref*{def:gnprop}}\\
+$B_\delta$ & frequencies where the decay function is small & \S\ref{sec:capacity} & \hyperref[def:Bdelta]{p.~\pageref*{def:Bdelta}}\\
+$s_i$, $z_i$ & surprisal of a rank and the value of its coordinate & \S\ref{sec:pure} & \hyperref[def:sizi]{p.~\pageref*{def:sizi}}\\
+$\rho_n$ & states whose capacity of entanglement grows & \S\ref{sec:pure} & \hyperref[def:rhon]{p.~\pageref*{def:rhon}}\\
+$a_x$ & represented translate of a local operator & \S\ref{sec:type} & \hyperref[def:ax]{p.~\pageref*{def:ax}}\\
+\bottomrule
+\end{longtable}
+
+\end{document}
