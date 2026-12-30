@@ -1,5 +1,7 @@
 # How well does a thermofield double embezzle entanglement?
 
+PDF: [main.pdf](main.pdf)
+
 Paper and programs.
 
 - main.tex, main.pdf: the paper.
